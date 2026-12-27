@@ -58,8 +58,15 @@ def split_text(text, chunk_size=40):
     """Split cleaned text into word chunks."""
     # TODO: split text into words.
     # TODO: return chunks with at most chunk_size words each.
+    # 1. split text into words
+    words = text.split()
+    # 2. group them into chunks of at most chunk_size words
+    chunks = []
+    for start in range(0, len(words), chunk_size):
+        chunk_words = words[start:start + chunk_size]
+        chunks.append(" ".join(chunk_words))
 
-    return 
+    return chunks
 
 
 def embed_text(text):
