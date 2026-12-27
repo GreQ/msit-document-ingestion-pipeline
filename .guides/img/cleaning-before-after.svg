@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" role="img" aria-labelledby="t d">
+  <title id="t">Safe text cleaning before and after</title>
+  <desc id="d">Repeated spaces are removed while paragraph separation remains.</desc>
+  <rect width="960" height="340" rx="28" fill="#f7f8fb"/>
+  <text x="480" y="43" text-anchor="middle" font-family="Arial" font-size="23" font-weight="700" fill="#17324d">Clean noise without crushing structure</text>
+  <rect x="45" y="75" width="390" height="205" rx="20" fill="#fff" stroke="#d45868" stroke-width="3"/>
+  <text x="75" y="112" font-family="Arial" font-size="17" font-weight="700" fill="#a53649">BEFORE</text>
+  <text x="75" y="153" font-family="monospace" font-size="17" fill="#17324d">Report lost devices immediately.</text>
+  <text x="75" y="186" font-family="monospace" font-size="17" fill="#d45868">Use----the company VPN.</text>
+  <text x="75" y="224" font-family="monospace" font-size="17" fill="#17324d">paragraph mark</text>
+  <text x="75" y="253" font-family="monospace" font-size="17" fill="#17324d">Keep account details private.</text>
+  <path d="M455 177h50" stroke="#18a889" stroke-width="6"/><path d="m490 162 20 15-20 15" fill="none" stroke="#18a889" stroke-width="6"/>
+  <rect x="525" y="75" width="390" height="205" rx="20" fill="#fff" stroke="#18a889" stroke-width="3"/>
+  <text x="555" y="112" font-family="Arial" font-size="17" font-weight="700" fill="#08755f">AFTER</text>
+  <text x="555" y="153" font-family="monospace" font-size="17" fill="#17324d">Report lost devices immediately.</text>
+  <text x="555" y="186" font-family="monospace" font-size="17" fill="#17324d">Use the company VPN.</text>
+  <text x="555" y="224" font-family="monospace" font-size="17" fill="#18a889">paragraph mark paragraph kept</text>
+  <text x="555" y="253" font-family="monospace" font-size="17" fill="#17324d">Keep account details private.</text>
+  <text x="480" y="317" text-anchor="middle" font-family="Arial" font-size="16" fill="#526b7c">Remove accidental spacing; preserve boundaries that carry meaning.</text>
+</svg>
+

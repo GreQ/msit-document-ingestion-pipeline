@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="t d">
+  <title id="t">JSONL output anatomy</title>
+  <desc id="d">Each line is one complete JSON record containing an ID, source, and text.</desc>
+  <rect width="1000" height="420" rx="28" fill="#f6f7fb"/>
+  <text x="500" y="43" text-anchor="middle" font-family="Arial" font-size="23" font-weight="700" fill="#17324d">JSONL = one complete JSON record per line</text>
+  <g font-family="Arial">
+    <rect x="40" y="72" width="920" height="88" rx="18" fill="#fff" stroke="#18a889" stroke-width="3"/>
+    <circle cx="76" cy="116" r="21" fill="#18a889"/><text x="76" y="123" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">1</text>
+    <rect x="112" y="94" width="120" height="42" rx="10" fill="#e8f8f4"/><text x="172" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#08755f">record ID</text>
+    <rect x="245" y="94" width="310" height="42" rx="10" fill="#fff1dc"/><text x="400" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#a65a14">chunk text</text>
+    <rect x="568" y="94" width="350" height="42" rx="10" fill="#eeecff"/><text x="743" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#4d4f9c">source</text>
+    <rect x="40" y="180" width="920" height="88" rx="18" fill="#fff" stroke="#5e61bf" stroke-width="3"/>
+    <circle cx="76" cy="224" r="21" fill="#5e61bf"/><text x="76" y="231" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">2</text>
+    <rect x="112" y="202" width="120" height="42" rx="10" fill="#e8f8f4"/><text x="172" y="229" text-anchor="middle" font-size="15" font-weight="700" fill="#08755f">record ID</text>
+    <rect x="245" y="202" width="310" height="42" rx="10" fill="#fff1dc"/><text x="400" y="229" text-anchor="middle" font-size="15" font-weight="700" fill="#a65a14">chunk text</text>
+    <rect x="568" y="202" width="350" height="42" rx="10" fill="#eeecff"/><text x="743" y="229" text-anchor="middle" font-size="15" font-weight="700" fill="#4d4f9c">source</text>
+  </g>
+  <text x="75" y="316" font-family="Arial" font-size="17" font-weight="700" fill="#17324d">Why this format?</text>
+  <text x="75" y="348" font-family="Arial" font-size="16" fill="#526b7c">Programs can process one record at a time without loading one giant JSON array.</text>
+  <text x="75" y="378" font-family="Arial" font-size="16" fill="#526b7c">Each line must still be valid JSON by itself.</text>
+</svg>
+

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="t d">
+  <title id="t">Knowledge base ingestion pipeline</title>
+  <desc id="d">Documents move through discovery, cleaning, chunking, labeling, validation, and JSONL export.</desc>
+  <rect width="1000" height="300" rx="28" fill="#f4f8f8"/>
+  <text x="500" y="45" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700" fill="#17324d">Document ingestion pipeline</text>
+  <path d="M145 150H855" stroke="#bdd1d7" stroke-width="12" stroke-linecap="round"/>
+  <g font-family="Arial" text-anchor="middle">
+    <g transform="translate(100 105)"><circle cx="45" cy="45" r="45" fill="#17324d"/><text x="45" y="52" font-size="22" font-weight="700" fill="#fff">1</text><text x="45" y="115" font-size="16" font-weight="700" fill="#17324d">Discover</text><text x="45" y="138" font-size="13" fill="#526b7c">.md and .txt</text></g>
+    <g transform="translate(242 105)"><circle cx="45" cy="45" r="45" fill="#18a889"/><text x="45" y="52" font-size="22" font-weight="700" fill="#fff">2</text><text x="45" y="115" font-size="16" font-weight="700" fill="#17324d">Clean</text><text x="45" y="138" font-size="13" fill="#526b7c">keep structure</text></g>
+    <g transform="translate(384 105)"><circle cx="45" cy="45" r="45" fill="#5e61bf"/><text x="45" y="52" font-size="22" font-weight="700" fill="#fff">3</text><text x="45" y="115" font-size="16" font-weight="700" fill="#17324d">Chunk</text><text x="45" y="138" font-size="13" fill="#526b7c">word chunks</text></g>
+    <g transform="translate(526 105)"><circle cx="45" cy="45" r="45" fill="#e38b38"/><text x="45" y="52" font-size="22" font-weight="700" fill="#fff">4</text><text x="45" y="115" font-size="16" font-weight="700" fill="#17324d">Label</text><text x="45" y="138" font-size="13" fill="#526b7c">id + source</text></g>
+    <g transform="translate(668 105)"><circle cx="45" cy="45" r="45" fill="#d45868"/><text x="45" y="52" font-size="22" font-weight="700" fill="#fff">5</text><text x="45" y="115" font-size="16" font-weight="700" fill="#17324d">Check</text><text x="45" y="138" font-size="13" fill="#526b7c">skip empty</text></g>
+    <g transform="translate(810 105)"><circle cx="45" cy="45" r="45" fill="#17324d"/><text x="45" y="52" font-size="22" font-weight="700" fill="#fff">6</text><text x="45" y="115" font-size="16" font-weight="700" fill="#17324d">Export</text><text x="45" y="138" font-size="13" fill="#526b7c">chunks.jsonl</text></g>
+  </g>
+</svg>
+
