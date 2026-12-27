@@ -28,8 +28,30 @@ def clean_text(text):
     # TODO: split the text into paragraphs.
     # TODO: remove repeated spaces and tabs inside each paragraph.
     # TODO: join non-empty paragraphs with one blank line.
+     # 1. split into paragraphs: a blank line (possibly holding spaces) separates them
+    paragraphs = re.split(r"\n\s*\n", text)
 
-    return text
+    cleaned = []
+    for paragraph in paragraphs:
+        # 2. collapse runs of spaces/tabs to one space, trim the ends
+        paragraph = re.sub(r"[ \t]+", " ", paragraph).strip()
+        # 3. keep only non-empty paragraphs
+        if paragraph:
+            cleaned.append(paragraph)
+
+    result1 = "\n\n".join(cleaned)
+    return result1 #.strip()
+
+    # v2
+    useful_lines = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith(("NAV:", "COOKIE:", "UPDATED:")):
+            continue
+        useful_lines.append(stripped)
+    result2 = re.sub(r"\n{3,}", "\n\n", "\n".join(useful_lines)).strip()
+
+    return result2
 
 
 def split_text(text, chunk_size=40):
