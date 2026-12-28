@@ -11,6 +11,8 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 client = OpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
 
+print(OPENROUTER_API_KEY)
+
 
 def discover_files(folder):
     """Return supported source files in a predictable order."""
@@ -102,12 +104,12 @@ def build_records(folder):
             # TODO: append a record with id, source, category,
             # chunk_index, text, and embedding.
             records.append({
-                "id": "",
-                "source": "",
-                "category": "",
-                "chunk_index": 0,
-                "text": "",
-                "embedding": [],
+                "id": f"{path.stem}-{index}",
+                "source": path.name,
+                "category": path.stem,
+                "chunk_index": index,
+                "text": chunk,
+                "embedding": embed_text(chunk),
             })
 
     return records
