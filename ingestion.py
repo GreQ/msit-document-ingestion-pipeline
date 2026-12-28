@@ -3,13 +3,16 @@ import json
 import re
 from pathlib import Path
 from openai import OpenAI
-from dotenv import load_dotenv
 
+from dotenv import load_dotenv
 load_dotenv()
 OPENROUTER_BASE_URL = os.getenv("OPENROUTER_BASE_URL")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
-
 client = OpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
+
+
+#client = OpenAI()
+
 
 def discover_files(folder):
     """Return supported source files in a predictable order."""
@@ -23,42 +26,27 @@ def discover_files(folder):
 
 
 def clean_text(text):
-    """Remove messy spacing while keeping paragraph breaks."""
-    # TODO: split the text into paragraphs.
-    # TODO: remove repeated spaces and tabs inside each paragraph.
-    # TODO: join non-empty paragraphs with one blank line.
-
-     # 1. split into paragraphs: a blank line (possibly holding spaces) separates them
-    cleaned = []
+    """Remove messy spacing and noise while keeping paragraph breaks."""
+    # remove the UTF-8 byte order mark, also when it was read as mojibake
+    text = text.replace("\ufeff", "").replace("\u00ef\u00bb\u00bf", "")
+    # 1. split into paragraphs: a blank line (possibly holding spaces) separates them
     paragraphs = re.split(r"\n\s*\n", text)
+    cleaned = []
     for paragraph in paragraphs:
+        # remove repeated slash noise such as //////
+        paragraph = re.sub(r"/{2,}", " ", paragraph)
         # 2. collapse runs of spaces/tabs to one space, trim the ends
         paragraph = re.sub(r"[ \t]+", " ", paragraph).strip()
         # 3. keep only non-empty paragraphs
         if paragraph:
             cleaned.append(paragraph)
-    result1 = "\n\n".join(cleaned)
-    return result1 #.strip()
-
-    # v2
-    useful_lines = []
-    for line in text.splitlines():
-        stripped = line.strip()
-        if stripped.startswith(("NAV:", "COOKIE:", "UPDATED:")):
-            continue
-        useful_lines.append(stripped)
-    result2 = re.sub(r"\n{3,}", "\n\n", "\n".join(useful_lines)).strip()
-
-    return result2
+    return "\n\n".join(cleaned)
 
 
 def split_text(text, chunk_size=40):
-    """Split cleaned text into word chunks."""
-    # TODO: split text into words.
-    # TODO: return chunks with at most chunk_size words each.
-    # 0. a chunk must hold at least one word (range() would fail on 0 anyway)
-    if chunk_size < 1:
-        raise ValueError(f"chunk_size must be at least 1, got {chunk_size}")
+    """Split cleaned text into word chunks of at most chunk_size words."""
+    # a chunk must hold at least one word, so invalid sizes are raised to 1
+    chunk_size = max(1, chunk_size)
     # 1. split text into words
     words = text.split()
     # 2. group them into chunks of at most chunk_size words
@@ -66,26 +54,18 @@ def split_text(text, chunk_size=40):
     for start in range(0, len(words), chunk_size):
         chunk_words = words[start:start + chunk_size]
         chunks.append(" ".join(chunk_words))
-
     return chunks
-
 
 def embed_text(text):
     """Create an OpenAI embedding for one chunk of text."""
-    # TODO: Call client.embeddings.create() with:
-    # model="text-embedding-3-small"
-    # input=text
-    # TODO: Return response.data[0].embedding.
-
-     # 1. ask the embeddings endpoint for a vector for this text
+    # 1. ask the embeddings endpoint for a vector for this text
     response = client.embeddings.create(
-        model="openai/text-embedding-3-small", # in case of open router, use "openai/text-embedding-3-small"
+        model="openai/text-embedding-3-small",
         # model="text-embedding-3-small",
         input=text,
     )
     # 2. one input string gives one result, so take the first one
     return response.data[0].embedding
-
 
 
 def build_records(folder):
@@ -101,8 +81,6 @@ def build_records(folder):
         chunks = split_text(cleaned, 4)
 
         for index, chunk in enumerate(chunks, start=1):
-            # TODO: append a record with id, source, category,
-            # chunk_index, text, and embedding.
             records.append({
                 "id": f"{path.stem}-{index}",
                 "source": path.name,
@@ -133,8 +111,8 @@ def main():
     records = build_records(Path("docs"))
     write_jsonl(Path("chunks.jsonl"), records)
     print(f"Wrote {len(records)} records to chunks.jsonl")
+    preview_records(records)
 
 
 if __name__ == "__main__":
     main()
-
