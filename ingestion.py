@@ -11,9 +11,6 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 client = OpenAI(api_key=OPENROUTER_API_KEY, base_url=OPENROUTER_BASE_URL)
 
-print(OPENROUTER_API_KEY)
-
-
 def discover_files(folder):
     """Return supported source files in a predictable order."""
     supported_files = []
@@ -59,6 +56,9 @@ def split_text(text, chunk_size=40):
     """Split cleaned text into word chunks."""
     # TODO: split text into words.
     # TODO: return chunks with at most chunk_size words each.
+    # 0. a chunk must hold at least one word (range() would fail on 0 anyway)
+    if chunk_size < 1:
+        raise ValueError(f"chunk_size must be at least 1, got {chunk_size}")
     # 1. split text into words
     words = text.split()
     # 2. group them into chunks of at most chunk_size words
@@ -98,7 +98,7 @@ def build_records(folder):
         if cleaned == "":
             continue
 
-        chunks = split_text(cleaned)
+        chunks = split_text(cleaned, 4)
 
         for index, chunk in enumerate(chunks, start=1):
             # TODO: append a record with id, source, category,
@@ -120,6 +120,12 @@ def write_jsonl(output_path, records):
     with output_path.open("w", encoding="utf-8") as output_file:
         for record in records:
             output_file.write(json.dumps(record) + "\n")
+
+
+def preview_records(records):
+    """Print id, source and the first 80 characters of each record's text."""
+    for record in records:
+        print(f"{record['id']} | {record['source']} | {record['text'][:80]}")
 
 
 def main():
