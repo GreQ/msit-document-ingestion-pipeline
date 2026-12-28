@@ -28,17 +28,16 @@ def clean_text(text):
     # TODO: split the text into paragraphs.
     # TODO: remove repeated spaces and tabs inside each paragraph.
     # TODO: join non-empty paragraphs with one blank line.
-     # 1. split into paragraphs: a blank line (possibly holding spaces) separates them
-    paragraphs = re.split(r"\n\s*\n", text)
 
+     # 1. split into paragraphs: a blank line (possibly holding spaces) separates them
     cleaned = []
+    paragraphs = re.split(r"\n\s*\n", text)
     for paragraph in paragraphs:
         # 2. collapse runs of spaces/tabs to one space, trim the ends
         paragraph = re.sub(r"[ \t]+", " ", paragraph).strip()
         # 3. keep only non-empty paragraphs
         if paragraph:
             cleaned.append(paragraph)
-
     result1 = "\n\n".join(cleaned)
     return result1 #.strip()
 
@@ -75,7 +74,15 @@ def embed_text(text):
     # model="text-embedding-3-small"
     # input=text
     # TODO: Return response.data[0].embedding.
-    return []
+
+     # 1. ask the embeddings endpoint for a vector for this text
+    response = client.embeddings.create(
+        model="openai/text-embedding-3-small", # in case of open router, use "openai/text-embedding-3-small"
+        # model="text-embedding-3-small",
+        input=text,
+    )
+    # 2. one input string gives one result, so take the first one
+    return response.data[0].embedding
 
 
 
